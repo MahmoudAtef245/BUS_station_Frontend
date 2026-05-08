@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore all bus routes in the TransitHub network.">
+    <title>Routes — TransitHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="mainNav">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo"><i class="fas fa-bus"></i><span>Transit<strong>Hub</strong></span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span class="hamburger"></span></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li class="nav-dropdown"><a href="#" class="nav-link active"><i class="fas fa-map-marked-alt"></i> Network <i class="fas fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu"><li><a href="stations.html"><i class="fas fa-building"></i> Stations</a></li><li><a href="routes.html"><i class="fas fa-route"></i> Routes</a></li><li><a href="buses.html"><i class="fas fa-bus-simple"></i> Buses</a></li></ul>
+            </li>
+            <li><a href="schedules.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Schedules</a></li>
+            <li><a href="tickets.html" class="nav-link"><i class="fas fa-ticket"></i> Tickets</a></li>
+            <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li class="nav-auth-buttons"><a href="login.html" class="btn nav-btn-login"><i class="fas fa-sign-in-alt"></i> Login</a><a href="register.html" class="btn nav-btn-register"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+    </div>
+</nav>
+<main class="main-content">
+
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> Routes</div>
+        <h1><i class="fas fa-route"></i> Routes</h1>
+        <p>Manage bus routes and their station stops</p>
+    </div>
+</section>
+
+<section class="section-padding"><div class="container">
+
+<div class="form-card" style="margin-bottom:40px">
+    <h3><i class="fas fa-plus-circle"></i> Add New Route</h3>
+    <form data-validate>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="route_id">Route ID</label>
+                <input type="number" id="route_id" name="route_id" min="1" required placeholder="6">
+            </div>
+            <div class="form-group">
+                <label for="distance">Distance (km)</label>
+                <input type="number" id="distance" name="distance" step="0.1" min="0" required placeholder="150.5">
+            </div>
+            <div class="form-group">
+                <label for="start_station_id">Start Station</label>
+                <select id="start_station_id" name="start_station_id" required>
+                    <option value="">Select station</option>
+                    <option value="1">Central Station (Cairo)</option>
+                    <option value="2">North Terminal (Alexandria)</option>
+                    <option value="3">East Hub (Luxor)</option>
+                    <option value="4">South Gate (Aswan)</option>
+                    <option value="5">West Point (Giza)</option>
+                    <option value="6">Downtown Depot (Cairo)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Stops Along Route</label>
+                <select name="station_ids[]" multiple style="min-height:100px">
+                    <option value="1">Central Station</option>
+                    <option value="2">North Terminal</option>
+                    <option value="3">East Hub</option>
+                    <option value="4">South Gate</option>
+                    <option value="5">West Point</option>
+                    <option value="6">Downtown Depot</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Add Route</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-wrapper">
+    <div class="table-header">
+        <h3><i class="fas fa-list"></i> All Routes (5)</h3>
+        <div class="search-box"><input type="text" id="tableSearch" placeholder="Search routes..."></div>
+    </div>
+    <table class="data-table">
+        <thead><tr><th>ID</th><th>Distance</th><th>Start Station</th><th>Stops</th><th>Actions</th></tr></thead>
+        <tbody>
+            <tr><td><strong>#1</strong></td><td>220.5 km</td><td><span class="badge badge-green">Central Station</span></td><td class="search-target">Central Station → North Terminal</td><td class="actions"><button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button><button onclick="confirmDelete('#','Route #1')" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button></td></tr>
+            <tr><td><strong>#2</strong></td><td>680.0 km</td><td><span class="badge badge-green">Central Station</span></td><td class="search-target">Central Station → East Hub → South Gate</td><td class="actions"><button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button><button onclick="confirmDelete('#','Route #2')" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button></td></tr>
+            <tr><td><strong>#3</strong></td><td>130.0 km</td><td><span class="badge badge-green">North Terminal</span></td><td class="search-target">North Terminal → Downtown Depot</td><td class="actions"><button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button><button onclick="confirmDelete('#','Route #3')" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button></td></tr>
+            <tr><td><strong>#4</strong></td><td>870.0 km</td><td><span class="badge badge-green">East Hub</span></td><td class="search-target">East Hub → South Gate</td><td class="actions"><button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button><button onclick="confirmDelete('#','Route #4')" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button></td></tr>
+            <tr><td><strong>#5</strong></td><td>45.0 km</td><td><span class="badge badge-green">West Point</span></td><td class="search-target">West Point → Central Station</td><td class="actions"><button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button><button onclick="confirmDelete('#','Route #5')" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button></td></tr>
+        </tbody>
+    </table>
+</div>
+
+</div></section>
+
+<div class="modal-overlay" id="deleteModal"><div class="modal">
+    <h3><i class="fas fa-exclamation-triangle" style="color:var(--error)"></i> Confirm Delete</h3>
+    <p>Are you sure you want to delete <strong id="deleteName"></strong>?</p>
+    <div style="display:flex;gap:12px;justify-content:flex-end"><button id="closeModal" class="btn btn-outline" style="color:var(--text);border-color:var(--border)">Cancel</button><a id="deleteLink" href="#" class="btn btn-danger"><i class="fas fa-trash"></i> Delete</a></div>
+</div></div>
+
+</main>
+<footer class="footer"><div class="footer-container"><div class="footer-grid">
+    <div class="footer-col"><a href="index.html" class="footer-logo"><i class="fas fa-bus"></i><span>Transit<strong>Hub</strong></span></a><p class="footer-desc">Your trusted partner for safe, reliable, and comfortable bus travel.</p><div class="footer-socials"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="stations.html">Stations</a></li><li><a href="routes.html">Routes</a></li><li><a href="schedules.html">Schedules</a></li><li><a href="tickets.html">Book Tickets</a></li></ul></div>
+    <div class="footer-col"><h4>Management</h4><ul><li><a href="passengers.html">Passengers</a></li><li><a href="employees.html">Employees</a></li><li><a href="buses.html">Fleet</a></li><li><a href="maintenance.html">Maintenance</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Us</h4><ul class="footer-contact"><li><i class="fas fa-map-marker-alt"></i> 15 Tahrir St, Cairo</li><li><i class="fas fa-phone"></i> +20 555-0101</li><li><i class="fas fa-envelope"></i> info@transithub.com</li><li><i class="fas fa-clock"></i> 24/7 Support</li></ul></div>
+</div><div class="footer-bottom"><p>&copy; 2026 TransitHub Bus Station Management. All rights reserved.</p></div></div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

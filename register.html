@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your TransitHub passenger account and start booking tickets.">
+    <title>Register — TransitHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="mainNav">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo"><i class="fas fa-bus"></i><span>Transit<strong>Hub</strong></span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span class="hamburger"></span></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link"><i class="fas fa-map-marked-alt"></i> Network <i class="fas fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="stations.html"><i class="fas fa-building"></i> Stations</a></li>
+                    <li><a href="routes.html"><i class="fas fa-route"></i> Routes</a></li>
+                    <li><a href="buses.html"><i class="fas fa-bus-simple"></i> Buses</a></li>
+                </ul>
+            </li>
+            <li><a href="schedules.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Schedules</a></li>
+            <li><a href="tickets.html" class="nav-link"><i class="fas fa-ticket"></i> Tickets</a></li>
+            <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li class="nav-auth-buttons">
+                <a href="login.html" class="btn nav-btn-login" id="navLoginBtn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="register.html" class="btn nav-btn-register" id="navRegisterBtn"><i class="fas fa-user-plus"></i> Register</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+<main class="main-content">
+
+<section class="auth-section">
+    <div class="auth-card auth-card-wide">
+        <div class="auth-header">
+            <div class="auth-icon"><i class="fas fa-user-plus"></i></div>
+            <h2>Create Account</h2>
+            <p>Join TransitHub and start booking tickets today</p>
+        </div>
+
+        <form method="POST" action="#" id="registerForm" novalidate>
+            <div class="form-grid">
+                <!-- First Name -->
+                <div class="auth-field" id="field_first_name">
+                    <label for="first_name"><i class="fas fa-user"></i> First Name</label>
+                    <input type="text" id="first_name" name="first_name" required placeholder="Ahmed" data-rule="name">
+                    <div class="field-error js-error" id="err_first_name"></div>
+                </div>
+                <!-- Last Name -->
+                <div class="auth-field" id="field_last_name">
+                    <label for="last_name"><i class="fas fa-user"></i> Last Name</label>
+                    <input type="text" id="last_name" name="last_name" required placeholder="Hassan" data-rule="name">
+                    <div class="field-error js-error" id="err_last_name"></div>
+                </div>
+                <!-- Username -->
+                <div class="auth-field" id="field_username">
+                    <label for="username"><i class="fas fa-at"></i> Username</label>
+                    <input type="text" id="username" name="username" required placeholder="ahmed_h" data-rule="username">
+                    <div class="field-error js-error" id="err_username"></div>
+                </div>
+                <!-- Email -->
+                <div class="auth-field" id="field_email">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="you@example.com" data-rule="email">
+                    <div class="field-error js-error" id="err_email"></div>
+                </div>
+                <!-- Phone -->
+                <div class="auth-field" id="field_phone">
+                    <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="text" id="phone" name="phone" required placeholder="01012345678" maxlength="11" data-rule="phone">
+                    <span class="field-hint">Numbers only, exactly 11 digits</span>
+                    <div class="field-error js-error" id="err_phone"></div>
+                </div>
+                <!-- Gender -->
+                <div class="auth-field" id="field_gender">
+                    <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+                    <select id="gender" name="gender" required data-rule="required">
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <div class="field-error js-error" id="err_gender"></div>
+                </div>
+                <!-- National ID -->
+                <div class="auth-field auth-field-full" id="field_national_id">
+                    <label for="national_id"><i class="fas fa-id-card"></i> National ID</label>
+                    <input type="text" id="national_id" name="national_id" required placeholder="12345678901234" maxlength="14" data-rule="nid">
+                    <span class="field-hint">Numbers only, exactly 14 digits</span>
+                    <div class="field-error js-error" id="err_national_id"></div>
+                </div>
+                <!-- Password -->
+                <div class="auth-field" id="field_password">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" name="password" required placeholder="At least 8 characters" minlength="8" data-rule="password">
+                    <div class="password-strength" id="pwStrength"></div>
+                    <div class="field-error js-error" id="err_password"></div>
+                </div>
+                <!-- Confirm Password -->
+                <div class="auth-field" id="field_password_confirm">
+                    <label for="password_confirm"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="password_confirm" name="password_confirm" required placeholder="Re-enter your password" data-rule="password_confirm">
+                    <div class="field-error js-error" id="err_password_confirm"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit" id="registerBtn">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="login.html">Sign In</a></p>
+        </div>
+    </div>
+</section>
+
+</main>
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-col"><a href="index.html" class="footer-logo"><i class="fas fa-bus"></i><span>Transit<strong>Hub</strong></span></a><p class="footer-desc">Your trusted partner for safe, reliable, and comfortable bus travel across the country.</p><div class="footer-socials"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="stations.html">Stations</a></li><li><a href="routes.html">Routes</a></li><li><a href="schedules.html">Schedules</a></li><li><a href="tickets.html">Book Tickets</a></li></ul></div>
+            <div class="footer-col"><h4>Management</h4><ul><li><a href="passengers.html">Passengers</a></li><li><a href="employees.html">Employees</a></li><li><a href="buses.html">Fleet</a></li><li><a href="maintenance.html">Maintenance</a></li></ul></div>
+            <div class="footer-col"><h4>Contact Us</h4><ul class="footer-contact"><li><i class="fas fa-map-marker-alt"></i> 15 Tahrir St, Cairo</li><li><i class="fas fa-phone"></i> +20 555-0101</li><li><i class="fas fa-envelope"></i> info@transithub.com</li><li><i class="fas fa-clock"></i> 24/7 Support</li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 TransitHub Bus Station Management. All rights reserved.</p></div>
+    </div>
+</footer>
+<script src="js/main.js"></script>
+<script>
+(function() {
+    const form = document.getElementById('registerForm');
+    if (!form) return;
+    const rules = {
+        name: (v) => { if (!v.trim()) return 'This field is required.'; if (!/^[A-Za-z\u00C0-\u024F\s\-']+$/.test(v)) return 'Must contain only letters.'; return ''; },
+        username: (v) => { if (!v.trim()) return 'Username is required.'; if (v.length < 3) return 'At least 3 characters.'; if (!/^[a-zA-Z0-9_]+$/.test(v)) return 'Only letters, numbers, and underscores.'; return ''; },
+        email: (v) => { if (!v.trim()) return 'Email is required.'; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Valid email required.'; return ''; },
+        phone: (v) => { if (!v.trim()) return 'Phone is required.'; if (!/^\d+$/.test(v)) return 'Numbers only.'; if (v.length !== 11) return 'Exactly 11 digits.'; return ''; },
+        nid: (v) => { if (!v.trim()) return 'National ID required.'; if (!/^\d+$/.test(v)) return 'Numbers only.'; if (v.length !== 14) return 'Exactly 14 digits (' + v.length + '/14).'; return ''; },
+        password: (v) => { if (!v) return 'Password required.'; if (v.length < 8) return 'At least 8 characters (' + v.length + '/8).'; return ''; },
+        password_confirm: (v) => { const pw = document.getElementById('password').value; if (!v) return 'Confirm your password.'; if (v !== pw) return 'Passwords do not match.'; return ''; },
+        required: (v) => { if (!v) return 'This field is required.'; return ''; }
+    };
+    function validateField(input) {
+        const rule = input.dataset.rule;
+        if (!rule || !rules[rule]) return true;
+        const errDiv = document.getElementById('err_' + input.name);
+        const parent = input.closest('.auth-field');
+        const error = rules[rule](input.value);
+        if (error) {
+            if (errDiv) { errDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + error; errDiv.style.display = 'flex'; }
+            if (parent) { parent.classList.add('field-invalid'); parent.classList.remove('field-valid'); }
+            return false;
+        } else {
+            if (errDiv) { errDiv.textContent = ''; errDiv.style.display = 'none'; }
+            if (parent && input.value.trim()) { parent.classList.add('field-valid'); parent.classList.remove('field-invalid'); }
+            return true;
+        }
+    }
+    const pwInput = document.getElementById('password');
+    const pwBar = document.getElementById('pwStrength');
+    if (pwInput && pwBar) {
+        pwInput.addEventListener('input', function() {
+            const v = this.value;
+            let strength = 0;
+            if (v.length >= 8) strength++; if (v.length >= 12) strength++;
+            if (/[A-Z]/.test(v)) strength++; if (/[0-9]/.test(v)) strength++; if (/[^A-Za-z0-9]/.test(v)) strength++;
+            const labels = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Excellent'];
+            const colors = ['', '#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#059669'];
+            const pct = Math.min(strength / 5 * 100, 100);
+            pwBar.innerHTML = v.length > 0 ? '<div class="pw-bar"><div class="pw-bar-fill" style="width:' + pct + '%;background:' + colors[strength] + '"></div></div><span class="pw-label" style="color:' + colors[strength] + '">' + labels[strength] + '</span>' : '';
+        });
+    }
+    document.querySelectorAll('[data-rule="phone"],[data-rule="nid"]').forEach(function(inp) {
+        inp.addEventListener('keypress', function(e) { if (!/\d/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Tab' && e.key !== 'Delete') e.preventDefault(); });
+    });
+    document.querySelectorAll('[data-rule="name"]').forEach(function(inp) {
+        inp.addEventListener('keypress', function(e) { if (/\d/.test(e.key)) e.preventDefault(); });
+    });
+    form.querySelectorAll('input,select').forEach(function(inp) {
+        inp.addEventListener('blur', function() { validateField(this); });
+        inp.addEventListener('input', function() { if (this.closest('.auth-field').classList.contains('field-invalid')) validateField(this); });
+    });
+    form.addEventListener('submit', function(e) {
+        let valid = true;
+        form.querySelectorAll('input[data-rule],select[data-rule]').forEach(function(inp) { if (!validateField(inp)) valid = false; });
+        if (!valid) {
+            e.preventDefault();
+            const firstErr = form.querySelector('.field-invalid');
+            if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            const btn = document.getElementById('registerBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+        }
+    });
+})();
+</script>
+</body>
+</html>

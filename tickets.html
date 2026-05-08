@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book bus tickets, choose seats, and manage your bookings on TransitHub.">
+    <title>Ticket Booking — TransitHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="mainNav">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo"><i class="fas fa-bus"></i><span>Transit<strong>Hub</strong></span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span class="hamburger"></span></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+            <li class="nav-dropdown"><a href="#" class="nav-link"><i class="fas fa-map-marked-alt"></i> Network <i class="fas fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu"><li><a href="stations.html"><i class="fas fa-building"></i> Stations</a></li><li><a href="routes.html"><i class="fas fa-route"></i> Routes</a></li><li><a href="buses.html"><i class="fas fa-bus-simple"></i> Buses</a></li></ul>
+            </li>
+            <li><a href="schedules.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Schedules</a></li>
+            <li><a href="tickets.html" class="nav-link active"><i class="fas fa-ticket"></i> Tickets</a></li>
+            <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li class="nav-auth-buttons"><a href="login.html" class="btn nav-btn-login"><i class="fas fa-sign-in-alt"></i> Login</a><a href="register.html" class="btn nav-btn-register"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+    </div>
+</nav>
+<main class="main-content">
+
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> Tickets</div>
+        <h1><i class="fas fa-ticket"></i> Ticket Booking</h1>
+        <p>Book new tickets and manage existing bookings</p>
+    </div>
+</section>
+
+<section class="section-padding"><div class="container">
+
+<div class="form-card" style="margin-bottom:40px">
+    <h3><i class="fas fa-plus-circle"></i> Book a Ticket</h3>
+    <form data-validate id="bookingForm">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="trip_id">Trip</label>
+                <select id="trip_id" name="trip_id" required>
+                    <option value="">Select trip</option>
+                    <option value="1">Trip #1 — Apr 24 at 06:00 AM from Central Station (43 seats left)</option>
+                    <option value="2">Trip #2 — Apr 24 at 09:15 AM from West Point (55 seats left)</option>
+                    <option value="3">Trip #3 — Apr 25 at 02:00 PM from Central Station (55 seats left)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="seat_num">Seat Number <span id="seatHint" class="seat-hint"></span></label>
+                <select id="seat_num" name="seat_num" required disabled>
+                    <option value="">First select a trip</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="amount">Payment Amount (EGP)</label>
+                <input type="number" id="amount" name="amount" step="0.01" min="0" required readonly placeholder="0.00" style="background:#f3f4f6">
+            </div>
+            <div class="form-group">
+                <label for="method">Payment Method</label>
+                <select id="method" name="method" required>
+                    <option value="Cash">Cash</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Mobile Pay">Mobile Pay</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="bookBtn"><i class="fas fa-check"></i> Book Ticket</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-wrapper">
+    <div class="table-header">
+        <h3><i class="fas fa-list"></i> My Tickets (5)</h3>
+        <div class="search-box"><input type="text" id="tableSearch" placeholder="Search tickets..."></div>
+    </div>
+    <table class="data-table">
+        <thead><tr><th>Ticket</th><th>Passenger</th><th>Trip</th><th>Date</th><th>Seat</th><th>Payment</th><th>Status</th></tr></thead>
+        <tbody>
+            <tr><td><strong>#1</strong></td><td>Ahmed Hassan</td><td>Trip #1 — Central Station</td><td>Apr 23, 2026</td><td><span class="badge badge-blue">Seat 12</span></td><td><span class="badge badge-green">150.00 EGP — Cash</span></td><td><span class="badge badge-green"><i class="fas fa-check"></i> Confirmed</span></td></tr>
+            <tr><td><strong>#2</strong></td><td>Fatma Ali</td><td>Trip #2 — Central Station</td><td>Apr 23, 2026</td><td><span class="badge badge-blue">Seat 5</span></td><td><span class="badge badge-green">350.00 EGP — Credit Card</span></td><td><span class="badge badge-green"><i class="fas fa-check"></i> Confirmed</span></td></tr>
+            <tr><td><strong>#3</strong></td><td>Omar Saeed</td><td>Trip #3 — North Terminal</td><td>Apr 23, 2026</td><td><span class="badge badge-blue">Seat 22</span></td><td><span class="badge badge-green">120.00 EGP — Mobile Pay</span></td><td><span class="badge badge-green"><i class="fas fa-check"></i> Confirmed</span></td></tr>
+            <tr><td><strong>#4</strong></td><td>Nour Ibrahim</td><td>Trip #4 — East Hub</td><td>Apr 24, 2026</td><td><span class="badge badge-blue">Seat 8</span></td><td><span class="badge badge-green">500.00 EGP — Credit Card</span></td><td><span class="badge badge-green"><i class="fas fa-check"></i> Confirmed</span></td></tr>
+            <tr><td><strong>#5</strong></td><td>Ahmed Hassan</td><td>Trip #1 — Central Station</td><td>Apr 23, 2026</td><td><span class="badge badge-blue">Seat 15</span></td><td><span class="badge badge-green">150.00 EGP — Cash</span></td><td><span class="badge badge-green"><i class="fas fa-check"></i> Confirmed</span></td></tr>
+        </tbody>
+    </table>
+</div>
+
+</div></section>
+
+<div class="modal-overlay" id="deleteModal"><div class="modal">
+    <h3><i class="fas fa-exclamation-triangle" style="color:var(--error)"></i> Cancel Ticket</h3>
+    <p>Cancel <strong id="deleteName"></strong>? This will also remove the associated payment.</p>
+    <div style="display:flex;gap:12px;justify-content:flex-end"><button id="closeModal" class="btn btn-outline" style="color:var(--text);border-color:var(--border)">Keep</button><a id="deleteLink" href="#" class="btn btn-danger"><i class="fas fa-times"></i> Cancel Ticket</a></div>
+</div></div>
+
+</main>
+<footer class="footer"><div class="footer-container"><div class="footer-grid">
+    <div class="footer-col"><a href="index.html" class="footer-logo"><i class="fas fa-bus"></i><span>Transit<strong>Hub</strong></span></a><p class="footer-desc">Your trusted partner for safe, reliable bus travel.</p><div class="footer-socials"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="stations.html">Stations</a></li><li><a href="routes.html">Routes</a></li><li><a href="schedules.html">Schedules</a></li><li><a href="tickets.html">Book Tickets</a></li></ul></div>
+    <div class="footer-col"><h4>Management</h4><ul><li><a href="passengers.html">Passengers</a></li><li><a href="employees.html">Employees</a></li><li><a href="buses.html">Fleet</a></li><li><a href="maintenance.html">Maintenance</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Us</h4><ul class="footer-contact"><li><i class="fas fa-map-marker-alt"></i> 15 Tahrir St, Cairo</li><li><i class="fas fa-phone"></i> +20 555-0101</li><li><i class="fas fa-envelope"></i> info@transithub.com</li><li><i class="fas fa-clock"></i> 24/7 Support</li></ul></div>
+</div><div class="footer-bottom"><p>&copy; 2026 TransitHub Bus Station Management. All rights reserved.</p></div></div></footer>
+<script src="js/main.js"></script>
+<script>
+const tripData = {
+    "1": { cap: 55, avail: 43, price: 150.00, booked: ["12","15"] },
+    "2": { cap: 42, avail: 42, price: 50.00, booked: [] },
+    "3": { cap: 55, avail: 55, price: 150.00, booked: [] }
+};
+const tripSelect = document.getElementById('trip_id');
+const seatSelect = document.getElementById('seat_num');
+const seatHint   = document.getElementById('seatHint');
+const amountInput = document.getElementById('amount');
+
+if (tripSelect && seatSelect) {
+    tripSelect.addEventListener('change', function() {
+        const tid = this.value;
+        if (tid && tripData[tid]) {
+            const data = tripData[tid];
+            seatHint.textContent = '(' + data.avail + ' left)';
+            amountInput.value = data.price.toFixed(2);
+            seatSelect.innerHTML = '<option value="">Select a seat</option>';
+            seatSelect.disabled = false;
+            for (let i = 1; i <= data.cap; i++) {
+                const isBooked = data.booked.includes(i.toString());
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = isBooked ? 'Seat ' + i + ' (Booked)' : 'Seat ' + i;
+                if (isBooked) opt.disabled = true;
+                seatSelect.appendChild(opt);
+            }
+        } else {
+            seatHint.textContent = '';
+            amountInput.value = '';
+            seatSelect.innerHTML = '<option value="">First select a trip</option>';
+            seatSelect.disabled = true;
+        }
+    });
+}
+const bookForm = document.getElementById('bookingForm');
+if (bookForm) {
+    bookForm.addEventListener('submit', function() {
+        const btn = document.getElementById('bookBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking...';
+    });
+}
+</script>
+</body>
+</html>

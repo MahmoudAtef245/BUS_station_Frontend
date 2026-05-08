@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mechanic Fix Dashboard — view repair tasks and maintenance overview.">
+    <title>Fix Dashboard — TransitHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="mainNav">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo"><i class="fas fa-bus"></i><span>Transit<strong>Hub</strong></span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span class="hamburger"></span></button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="dashboard_mechanic.html" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="maintenance.html" class="nav-link"><i class="fas fa-wrench"></i> Maintenance</a></li>
+            <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li class="nav-dropdown">
+                <a href="#" class="nav-link nav-user-trigger"><span class="nav-avatar"><i class="fas fa-user"></i></span><span class="nav-user-label">Karim Saeed</span><i class="fas fa-chevron-down dropdown-icon"></i></a>
+                <ul class="dropdown-menu"><li><a href="login.html" class="dropdown-logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li></ul>
+            </li>
+        </ul>
+    </div>
+</nav>
+<main class="main-content">
+
+<section class="page-header">
+    <div class="container">
+        <div class="breadcrumb"><a href="dashboard_mechanic.html">Dashboard</a> <i class="fas fa-chevron-right"></i> Fix Dashboard</div>
+        <h1><i class="fas fa-tools"></i> Fix Dashboard</h1>
+        <p>Welcome, Karim Saeed — Engine Repair Specialist (8 yrs experience)</p>
+    </div>
+</section>
+
+<section class="section-padding"><div class="container">
+
+<!-- Stats Cards -->
+<div class="dash-stats-grid">
+    <div class="dash-stat-card" style="--accent-clr:#ef4444">
+        <div class="dash-stat-icon"><i class="fas fa-wrench"></i></div>
+        <div class="dash-stat-info"><div class="dash-stat-num">4</div><div class="dash-stat-label">Total Repairs</div></div>
+    </div>
+    <div class="dash-stat-card" style="--accent-clr:#f59e0b">
+        <div class="dash-stat-icon"><i class="fas fa-coins"></i></div>
+        <div class="dash-stat-info"><div class="dash-stat-num">26,700</div><div class="dash-stat-label">Total Cost (EGP)</div></div>
+    </div>
+    <div class="dash-stat-card" style="--accent-clr:#10b981">
+        <div class="dash-stat-icon"><i class="fas fa-clock"></i></div>
+        <div class="dash-stat-info"><div class="dash-stat-num">4</div><div class="dash-stat-label">This Month</div></div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="dash-actions">
+    <a href="maintenance.html" class="dash-action-btn"><i class="fas fa-plus-circle"></i> New Repair Record</a>
+</div>
+
+<!-- Two-Column Layout -->
+<div class="dash-grid-2col">
+
+    <!-- Recent Repairs -->
+    <div class="table-wrapper">
+        <div class="table-header">
+            <h3><i class="fas fa-clipboard-list"></i> Recent Repairs</h3>
+            <a href="maintenance.html" class="btn btn-sm btn-primary">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <table class="data-table">
+            <thead><tr><th>ID</th><th>Service</th><th>Cost</th><th>Date</th><th>Route</th></tr></thead>
+            <tbody>
+                <tr><td><strong>#4</strong></td><td>Engine Overhaul</td><td><span class="badge badge-red">15,000.00 EGP</span></td><td>Apr 15</td><td>Route #4</td></tr>
+                <tr><td><strong>#2</strong></td><td>Brake Replacement</td><td><span class="badge badge-red">8,000.00 EGP</span></td><td>Apr 18</td><td>Route #2</td></tr>
+                <tr><td><strong>#3</strong></td><td>Tire Rotation</td><td><span class="badge badge-red">1,200.00 EGP</span></td><td>Apr 19</td><td>Route #3</td></tr>
+                <tr><td><strong>#1</strong></td><td>Oil Change</td><td><span class="badge badge-red">2,500.00 EGP</span></td><td>Apr 20</td><td>Route #1</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Service Breakdown -->
+<div class="table-wrapper" style="margin-top:30px">
+    <div class="table-header"><h3><i class="fas fa-chart-pie"></i> Service Type Breakdown</h3></div>
+    <table class="data-table">
+        <thead><tr><th>Service Type</th><th>Count</th><th>Total Cost</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Engine Overhaul</strong></td><td><span class="badge badge-blue">1 repair</span></td><td><span class="badge badge-red">15,000.00 EGP</span></td></tr>
+            <tr><td><strong>Brake Replacement</strong></td><td><span class="badge badge-blue">1 repair</span></td><td><span class="badge badge-red">8,000.00 EGP</span></td></tr>
+            <tr><td><strong>Oil Change</strong></td><td><span class="badge badge-blue">1 repair</span></td><td><span class="badge badge-red">2,500.00 EGP</span></td></tr>
+            <tr><td><strong>Tire Rotation</strong></td><td><span class="badge badge-blue">1 repair</span></td><td><span class="badge badge-red">1,200.00 EGP</span></td></tr>
+        </tbody>
+    </table>
+</div>
+
+</div></section>
+
+</main>
+<footer class="footer"><div class="footer-container"><div class="footer-grid">
+    <div class="footer-col"><a href="index.html" class="footer-logo"><i class="fas fa-bus"></i><span>Transit<strong>Hub</strong></span></a><p class="footer-desc">Your trusted partner for safe, reliable bus travel.</p><div class="footer-socials"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="stations.html">Stations</a></li><li><a href="routes.html">Routes</a></li><li><a href="schedules.html">Schedules</a></li><li><a href="tickets.html">Book Tickets</a></li></ul></div>
+    <div class="footer-col"><h4>Management</h4><ul><li><a href="passengers.html">Passengers</a></li><li><a href="employees.html">Employees</a></li><li><a href="buses.html">Fleet</a></li><li><a href="maintenance.html">Maintenance</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Us</h4><ul class="footer-contact"><li><i class="fas fa-map-marker-alt"></i> 15 Tahrir St, Cairo</li><li><i class="fas fa-phone"></i> +20 555-0101</li><li><i class="fas fa-envelope"></i> info@transithub.com</li><li><i class="fas fa-clock"></i> 24/7 Support</li></ul></div>
+</div><div class="footer-bottom"><p>&copy; 2026 TransitHub Bus Station Management. All rights reserved.</p></div></div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
